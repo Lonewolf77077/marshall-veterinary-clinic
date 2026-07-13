@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marshall Veterinary Clinic & Pet Mart | Abuloma, Port Harcourt</title>
+<meta name="description" content="Marshall Veterinary Clinic & Pet Mart — trusted veterinary care and quality pet supplies in Abuloma, Port Harcourt, Rivers State.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-deep:#0D47A1;
+    --blue:#1565C0;
+    --blue-light:#E3F2FD;
+    --white:#FFFFFF;
+    --yellow:#F9A825;
+    --yellow-deep:#E65100;
+    --ink:#132339;
+    --ink-soft:#4B5A72;
+    --line:#D6E4F5;
+    --radius:18px;
+    --shadow:0 12px 32px -12px rgba(13,71,161,0.25);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces', serif; line-height:1.1; letter-spacing:-0.01em;}
+  a{text-decoration:none; color:inherit;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--blue-deep);
+  }
+  .eyebrow::before{
+    content:''; width:22px; height:2px; background:var(--yellow); border-radius:2px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:15px 28px; border-radius:999px; font-weight:700; font-size:15px;
+    border:2px solid transparent; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--yellow); color:var(--blue-deep); box-shadow:0 10px 24px -8px rgba(249,168,37,0.6);}
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -8px rgba(249,168,37,0.7);}
+  .btn-outline{ background:rgba(255,255,255,0.08); color:var(--white); border-color:rgba(255,255,255,0.55); backdrop-filter:blur(4px);}
+  .btn-outline:hover{ background:rgba(255,255,255,0.18); transform:translateY(-2px);}
+  .btn-solid{ background:var(--blue); color:var(--white); }
+  .btn-solid:hover{ background:var(--blue-deep); transform:translateY(-2px);}
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:rgba(255,255,255,0.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1180px; margin:0 auto;}
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; color:var(--blue-deep);}
+  .brand .mark{
+    width:38px; height:38px; border-radius:50%; background:var(--blue);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .brand .mark svg{width:22px; height:22px;}
+  .brand span em{ font-style:normal; color:var(--yellow-deep);}
+  .nav-links{ display:flex; align-items:center; gap:32px; }
+  .nav-links a{ font-size:14.5px; font-weight:600; color:var(--ink-soft); transition:color .2s;}
+  .nav-links a:hover{ color:var(--blue-deep);}
+  .nav-cta{ display:flex; align-items:center; gap:14px;}
+  .nav-call{
+    display:flex; align-items:center; gap:8px; font-weight:700; font-size:14px; color:var(--blue-deep);
+  }
+  .nav-call svg{width:18px; height:18px;}
+  .burger{ display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .burger span{ display:block; width:24px; height:2.5px; background:var(--blue-deep); margin:5px 0; border-radius:2px;}
+
+  /* HERO */
+  .hero{
+    position:relative; padding:150px 0 100px; overflow:hidden;
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(249,168,37,0.18), transparent 60%),
+      linear-gradient(180deg, var(--blue-light) 0%, #F7FBFF 55%, var(--white) 100%);
+  }
+  .hero .wrap{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  .hero-copy h1{ font-size:clamp(2.4rem, 4.2vw, 3.5rem); color:var(--blue-deep); margin:18px 0 20px; font-weight:600;}
+  .hero-copy h1 .accent{ color:var(--yellow-deep); font-style:italic;}
+  .hero-copy p.lead{ font-size:18px; color:var(--ink-soft); max-width:480px; margin-bottom:32px;}
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:30px;}
+  .rating-pill{
+    display:inline-flex; align-items:center; gap:10px; background:var(--white);
+    border:1px solid var(--line); padding:10px 18px; border-radius:999px; box-shadow:var(--shadow);
+  }
+  .stars{ color:var(--yellow); font-size:15px; letter-spacing:1px;}
+  .rating-pill b{ color:var(--blue-deep); font-size:15px;}
+  .rating-pill .rdim{ color:var(--ink-soft); font-size:13px;}
+
+  .hero-visual{ position:relative; }
+  .hero-visual .frame{
+    position:relative; border-radius:28px; overflow:hidden; box-shadow:var(--shadow);
+    aspect-ratio:4/4.6; border:6px solid var(--white);
+  }
+  .hero-visual .frame img{ width:100%; height:100%; object-fit:cover;}
+  .float-card{
+    position:absolute; background:var(--white); border-radius:16px; padding:14px 18px;
+    box-shadow:0 16px 32px -12px rgba(13,71,161,0.3); display:flex; align-items:center; gap:12px;
+    border:1px solid var(--line);
+  }
+  .float-card.fc1{ top:-14px; left:-30px; }
+  .float-card.fc2{ bottom:24px; right:-24px; }
+  .float-card .ic{
+    width:40px; height:40px; border-radius:50%; background:var(--blue-light); display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .float-card .ic svg{ width:20px; height:20px; color:var(--blue-deep);}
+  .float-card .tt{ font-size:13px; font-weight:700; color:var(--ink);}
+  .float-card .ss{ font-size:12px; color:var(--ink-soft);}
+
+  section{ padding:88px 0; }
+  .section-head{ max-width:640px; margin-bottom:48px;}
+  .section-head h2{ font-size:clamp(1.9rem,3vw,2.6rem); color:var(--blue-deep); margin-top:14px; font-weight:600;}
+  .section-head p{ color:var(--ink-soft); font-size:16.5px; margin-top:14px;}
+
+  /* ABOUT */
+  .about{ background:var(--white); }
+  .about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;}
+  .about-visual{ position:relative; }
+  .about-visual img{ border-radius:22px; box-shadow:var(--shadow); width:100%; height:420px; object-fit:cover;}
+  .about-badge{
+    position:absolute; bottom:-24px; left:-24px; background:var(--blue-deep); color:var(--white);
+    padding:20px 24px; border-radius:16px; box-shadow:var(--shadow); max-width:210px;
+  }
+  .about-badge .num{ font-family:'Fraunces',serif; font-size:32px; font-weight:700; color:var(--yellow);}
+  .about-badge .lbl{ font-size:12.5px; opacity:.9; margin-top:2px;}
+  .about-copy p{ color:var(--ink-soft); font-size:16px; margin-bottom:16px;}
+  .about-points{ margin-top:24px; display:grid; gap:14px;}
+  .about-points li{ display:flex; align-items:flex-start; gap:12px; font-size:15px; color:var(--ink);}
+  .about-points .chk{
+    width:22px; height:22px; border-radius:50%; background:var(--blue-light); color:var(--blue-deep);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;
+  }
+  .about-points .chk svg{ width:13px; height:13px;}
+
+  /* SERVICES */
+  .services{ background:linear-gradient(180deg, #F7FBFF, var(--blue-light) 60%, #F7FBFF); position:relative;}
+  .services-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .s-card{
+    background:var(--white); border-radius:20px; padding:30px 26px; border:1px solid var(--line);
+    transition:transform .25s ease, box-shadow .25s ease; position:relative; overflow:hidden;
+  }
+  .s-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow);}
+  .s-card .icwrap{
+    width:54px; height:54px; border-radius:14px; background:var(--blue-light);
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  }
+  .s-card .icwrap svg{ width:26px; height:26px; color:var(--blue-deep);}
+  .s-card h3{ font-size:19px; color:var(--ink); margin-bottom:8px; font-weight:600;}
+  .s-card p{ font-size:14.5px; color:var(--ink-soft);}
+  .s-card .tag{
+    position:absolute; top:22px; right:22px; font-size:11px; font-weight:700; color:var(--yellow-deep);
+    background:#FFF6E0; padding:4px 10px; border-radius:999px; letter-spacing:.03em;
+  }
+
+  /* WHY CHOOSE */
+  .why{ background:var(--blue-deep); color:var(--white); position:relative; overflow:hidden;}
+  .why::before{
+    content:''; position:absolute; width:600px; height:600px; border-radius:50%;
+    background:radial-gradient(circle, rgba(249,168,37,0.18), transparent 65%);
+    top:-220px; right:-160px;
+  }
+  .why .section-head p{ color:rgba(255,255,255,0.75);}
+  .why .section-head .eyebrow{ color:var(--yellow);}
+  .why .section-head h2{ color:var(--white);}
+  .why-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; position:relative; z-index:1;}
+  .w-card{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:18px;
+    padding:26px 22px; backdrop-filter:blur(6px);
+  }
+  .w-card .big{ font-family:'Fraunces',serif; font-size:30px; color:var(--yellow); font-weight:700; margin-bottom:8px;}
+  .w-card h4{ font-size:16px; margin-bottom:6px; font-weight:600;}
+  .w-card p{ font-size:13.5px; color:rgba(255,255,255,0.72);}
+
+  /* CONTACT */
+  .contact{ background:var(--white);}
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;}
+  .info-card{
+    background:var(--blue-light); border-radius:22px; padding:36px; margin-bottom:24px;
+  }
+  .info-row{ display:flex; gap:16px; align-items:flex-start; margin-bottom:22px;}
+  .info-row:last-child{ margin-bottom:0;}
+  .info-row .ic{
+    width:44px; height:44px; border-radius:12px; background:var(--white); box-shadow:0 6px 14px -6px rgba(13,71,161,0.25);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .info-row .ic svg{ width:21px; height:21px; color:var(--blue-deep);}
+  .info-row h4{ font-size:15px; color:var(--ink); margin-bottom:3px; font-weight:700; font-family:'Inter',sans-serif;}
+  .info-row p, .info-row a{ font-size:14.5px; color:var(--ink-soft);}
+  .info-row a:hover{ color:var(--blue-deep);}
+  .map-embed{ border-radius:18px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow);}
+  .map-embed iframe{ width:100%; height:280px; border:0; display:block;}
+
+  .form-card{
+    background:var(--white); border:1px solid var(--line); border-radius:22px; padding:36px; box-shadow:var(--shadow);
+  }
+  .form-card h3{ font-size:22px; color:var(--blue-deep); margin-bottom:6px; font-weight:600;}
+  .form-card .sub{ font-size:14px; color:var(--ink-soft); margin-bottom:24px;}
+  .field{ margin-bottom:18px;}
+  .field label{ display:block; font-size:13px; font-weight:700; color:var(--ink); margin-bottom:7px;}
+  .field input, .field textarea{
+    width:100%; padding:13px 15px; border-radius:12px; border:1.5px solid var(--line);
+    font-family:'Inter',sans-serif; font-size:14.5px; color:var(--ink); background:#FBFDFF;
+    transition:border-color .2s;
+  }
+  .field input:focus, .field textarea:focus{ outline:none; border-color:var(--blue);}
+  .field textarea{ resize:vertical; min-height:100px;}
+  .form-card .btn{ width:100%; margin-top:6px;}
+  .form-note{ font-size:12px; color:var(--ink-soft); margin-top:12px; text-align:center;}
+
+  /* FOOTER */
+  footer{ background:#0A2647; color:rgba(255,255,255,0.85); padding:56px 0 24px;}
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:40px;}
+  .footer-brand{ display:flex; align-items:center; gap:10px; font-weight:800; color:var(--white); font-size:17px; margin-bottom:14px;}
+  .footer-brand .mark{ width:36px; height:36px; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center;}
+  .footer-brand .mark svg{ width:20px; height:20px;}
+  footer p{ font-size:14px; color:rgba(255,255,255,0.6); max-width:280px;}
+  footer h4{ color:var(--white); font-size:14px; margin-bottom:16px; font-weight:700; letter-spacing:.02em;}
+  footer .flinks li{ margin-bottom:10px;}
+  footer .flinks a{ font-size:14px; color:rgba(255,255,255,0.65); transition:color .2s;}
+  footer .flinks a:hover{ color:var(--yellow);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.12); padding-top:22px; display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:10px; font-size:12.5px; color:rgba(255,255,255,0.5);
+  }
+
+  /* FLOATING BUTTONS */
+  .float-btns{ position:fixed; right:20px; bottom:22px; z-index:1200; display:flex; flex-direction:column; gap:12px;}
+  .fbtn{
+    width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 12px 26px -8px rgba(0,0,0,0.35); color:var(--white); transition:transform .2s ease;
+  }
+  .fbtn:hover{ transform:scale(1.08);}
+  .fbtn.wa{ background:#25D366;}
+  .fbtn.call{ background:var(--blue-deep);}
+  .fbtn svg{ width:26px; height:26px;}
+  .pulse{ animation:pulse 2.2s infinite;}
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(37,211,102,0.55);}
+    70%{ box-shadow:0 0 0 14px rgba(37,211,102,0);}
+    100%{ box-shadow:0 0 0 0 rgba(37,211,102,0);}
+  }
+
+  .toast{
+    position:fixed; top:90px; left:50%; transform:translateX(-50%) translateY(-16px); z-index:1300;
+    background:var(--blue-deep); color:var(--white); padding:13px 22px; border-radius:12px; font-size:14px; font-weight:600;
+    box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .3s ease, transform .3s ease;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:940px){
+    .nav-links{ display:none;}
+    .burger{ display:block;}
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero-visual{ order:-1; max-width:380px; margin:0 auto;}
+    .about-grid{ grid-template-columns:1fr;}
+    .about-visual img{ height:320px;}
+    .services-grid{ grid-template-columns:repeat(2,1fr);}
+    .why-grid{ grid-template-columns:repeat(2,1fr);}
+    .contact-grid{ grid-template-columns:1fr;}
+    .footer-grid{ grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .services-grid{ grid-template-columns:1fr;}
+    .why-grid{ grid-template-columns:1fr;}
+    .footer-grid{ grid-template-columns:1fr;}
+    .hero{ padding:130px 0 70px;}
+    .hero-actions{ flex-direction:column; align-items:stretch;}
+    .float-card{ display:none;}
+    section{ padding:64px 0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#home" class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3a2.5 2.5 0 0 1 2.5 2.5v1A2.5 2.5 0 0 1 8 9 2.5 2.5 0 0 1 5.5 6.5v-1A2.5 2.5 0 0 1 8 3z"/><path d="M16 3a2.5 2.5 0 0 1 2.5 2.5v1A2.5 2.5 0 0 1 16 9a2.5 2.5 0 0 1-2.5-2.5v-1A2.5 2.5 0 0 1 16 3z"/><path d="M4 11a2.2 2.2 0 0 1 2.2 2.2v.6A2.2 2.2 0 0 1 4 16a2.2 2.2 0 0 1-2.2-2.2v-.6A2.2 2.2 0 0 1 4 11z"/><path d="M20 11a2.2 2.2 0 0 1 2.2 2.2v.6A2.2 2.2 0 0 1 20 16a2.2 2.2 0 0 1-2.2-2.2v-.6A2.2 2.2 0 0 1 20 11z"/><path d="M12 13c-3 0-5.5 2.2-5.5 5 0 1.7 1.6 3 3.4 2.6.7-.2 1.4-.4 2.1-.4s1.4.2 2.1.4c1.8.4 3.4-.9 3.4-2.6 0-2.8-2.5-5-5.5-5z"/></svg>
+      </span>
+      <span>MARSHALL <em>VET</em> &amp; PET MART</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="tel:07069396282" class="nav-call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>0706 939 6282</span>
+      </a>
+      <a href="#contact" class="btn btn-solid" style="padding:11px 22px; font-size:13.5px;">Book Now</a>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('mnav').classList.toggle('show')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div id="mnav" style="display:none;" class="mobile-nav">
+    <div style="padding:0 24px 18px; display:flex; flex-direction:column; gap:4px;">
+      <a href="#about" style="padding:12px 0; border-bottom:1px solid var(--line); font-weight:600;">About</a>
+      <a href="#services" style="padding:12px 0; border-bottom:1px solid var(--line); font-weight:600;">Services</a>
+      <a href="#why" style="padding:12px 0; border-bottom:1px solid var(--line); font-weight:600;">Why Us</a>
+      <a href="#contact" style="padding:12px 0; font-weight:600;">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Abuloma · Port Harcourt · Rivers State</span>
+      <h1>Marshall Veterinary Clinic <span class="accent">&amp;</span> Pet Mart</h1>
+      <p class="lead">Expert care, quality pet supplies — all in one place. From checkups to chew toys, your pet's whole world is looked after under one roof.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book Appointment</a>
+        <a href="#services" class="btn btn-outline" style="color:var(--blue-deep); border-color:var(--blue-deep);">Shop Pet Supplies</a>
+      </div>
+      <div class="rating-pill">
+        <span class="stars">★★★★★</span>
+        <b>4.8/5</b>
+        <span class="rdim">from 5 Google reviews</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame">
+        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=900&auto=format&fit=crop&q=80" alt="Veterinarian caring for a dog at Marshall Veterinary Clinic">
+      </div>
+      <div class="float-card fc1">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div>
+          <div class="tt">Full Health Checks</div>
+          <div class="ss">Same-week booking</div>
+        </div>
+      </div>
+      <div class="float-card fc2">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <div>
+          <div class="tt">Pet Mart On-Site</div>
+          <div class="ss">Food · Toys · Accessories</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual">
+      <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=800&auto=format&fit=crop&q=80" alt="Pet store shelves with supplies">
+      <div class="about-badge">
+        <div class="num">4.8★</div>
+        <div class="lbl">Rated by pet owners across Rivers State</div>
+      </div>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow">About Us</span>
+      <h2>Care and supplies, under one roof</h2>
+      <p>Tucked along LK Anga Road in Abuloma, Marshall Veterinary Clinic &amp; Pet Mart brings together a fully equipped veterinary clinic and a well-stocked pet store — so you never have to choose between treatment and essentials.</p>
+      <p>Whether it's a routine vaccination, a surgical procedure, or restocking food and accessories, our team treats every visit — and every pet — with the same attentiveness you'd want for your own family.</p>
+      <ul class="about-points">
+        <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Veterinary services and pet supplies in one location</li>
+        <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Trusted by pet owners throughout Rivers State</li>
+        <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Conveniently located off Peter Odili Road</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What We Offer</span>
+      <h2>Complete care for every visit</h2>
+      <p>From diagnosis to daily essentials — our clinic and store work together to cover the full picture of your pet's wellbeing.</p>
+    </div>
+    <div class="services-grid">
+      <div class="s-card">
+        <div class="icwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/></svg></div>
+        <h3>Veterinary Consultations</h3>
+        <p>Thorough exams and honest guidance for everyday health concerns, big or small.</p>
+      </div>
+      <div class="s-card">
+        <span class="tag">Popular</span>
+        <div class="icwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14V6a2 2 0 0 0-2-2H9.5L7 6.5"/><path d="M17 18a2 2 0 1 0-4 0"/><circle cx="6" cy="18" r="2"/><path d="M6 16V9a1 1 0 0 1 1-1h1"/></svg></div>
+        <h3>Vaccinations</h3>
+        <p>Scheduled immunizations that keep your pets protected through every life stage.</p>
+      </div>
+      <div class="s-card">
+        <div class="icwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Surgery</h3>
+        <p>Modern surgical care handled with precision and a calm, well-managed recovery process.</p>
+      </div>
+      <div class="s-card">
+        <div class="icwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg></div>
+        <h3>Pet Pharmacy</h3>
+        <p>On-site medication and treatments dispensed right after diagnosis — no extra stops.</p>
+      </div>
+      <div class="s-card">
+        <div class="icwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4"/><path d="M15 3h4a2 2 0 0 1 2 2v4"/><path d="M9 21H5a2 2 0 0 1-2-2v-4"/><path d="M15 21h4a2 2 0 0 0 2-2v-4"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></div>
+        <h3>Laboratory Services</h3>
+        <p>In-house testing for faster, more accurate answers about your pet's condition.</p>
+      </div>
+      <div class="s-card">
+        <span class="tag">Pet Mart</span>
+        <div class="icwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+        <h3>Pet Supplies &amp; Accessories</h3>
+        <p>Food, grooming tools, leashes, bedding and more — stocked and ready to take home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why Pet Owners Choose Us</span>
+      <h2>Care that earns its rating</h2>
+      <p>A handful of reasons pet owners across Port Harcourt keep coming back to Abuloma.</p>
+    </div>
+    <div class="why-grid">
+      <div class="w-card">
+        <div class="big">01</div>
+        <h4>Experienced Vets</h4>
+        <p>A team that treats diagnosis as a conversation, not a checklist.</p>
+      </div>
+      <div class="w-card">
+        <div class="big">02</div>
+        <h4>Pet Store On-Site</h4>
+        <p>Walk out with treatment and supplies in a single trip.</p>
+      </div>
+      <div class="w-card">
+        <div class="big">4.8</div>
+        <h4>Google Rating</h4>
+        <p>Trusted feedback from real pet owners in our community.</p>
+      </div>
+      <div class="w-card">
+        <div class="big">04</div>
+        <h4>Convenient Location</h4>
+        <p>Easy to find off Peter Odili Road, opposite Bluebell Int'l School.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Book a visit or ask a question</h2>
+      <p>Reach us by phone, WhatsApp, or drop by the clinic in Abuloma — whichever's easiest for you.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="info-card">
+          <div class="info-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div>
+              <h4>Phone</h4>
+              <a href="tel:07069396282">0706 939 6282</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <h4>Address</h4>
+              <p>No: 11 LK Anga Rd, opp. Bluebell Int'l School, off Peter Odili Road, Abuloma, Port Harcourt, Rivers State</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <h4>Hours</h4>
+              <p>Mon – Sat: 8:00 AM – 7:00 PM</p>
+            </div>
+          </div>
+        </div>
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1578.999999999999!2d7.0417707!3d4.7942249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1069cd1c86911a25%3A0x69d069f891e3713b!2sMARSHALL%20VETERINARY%20CLINIC%20%26%20PET%20MART!5e0!3m2!1sen!2sng!4v1699999999999" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Marshall Veterinary Clinic & Pet Mart location"></iframe>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Book an Appointment</h3>
+        <p class="sub">Fill this in and we'll open WhatsApp with your details ready to send.</p>
+        <form id="bookingForm">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required placeholder="e.g. Amaka Johnson">
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" required placeholder="e.g. 0803 123 4567">
+          </div>
+          <div class="field">
+            <label for="email">Email (optional)</label>
+            <input type="email" id="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" required placeholder="Tell us about your pet and what you need..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send via WhatsApp</button>
+          <p class="form-note">This opens WhatsApp with your message pre-filled to 0706 939 6282.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3a2.5 2.5 0 0 1 2.5 2.5v1A2.5 2.5 0 0 1 8 9 2.5 2.5 0 0 1 5.5 6.5v-1A2.5 2.5 0 0 1 8 3z"/><path d="M16 3a2.5 2.5 0 0 1 2.5 2.5v1A2.5 2.5 0 0 1 16 9a2.5 2.5 0 0 1-2.5-2.5v-1A2.5 2.5 0 0 1 16 3z"/><path d="M4 11a2.2 2.2 0 0 1 2.2 2.2v.6A2.2 2.2 0 0 1 4 16a2.2 2.2 0 0 1-2.2-2.2v-.6A2.2 2.2 0 0 1 4 11z"/><path d="M20 11a2.2 2.2 0 0 1 2.2 2.2v.6A2.2 2.2 0 0 1 20 16a2.2 2.2 0 0 1-2.2-2.2v-.6A2.2 2.2 0 0 1 20 11z"/><path d="M12 13c-3 0-5.5 2.2-5.5 5 0 1.7 1.6 3 3.4 2.6.7-.2 1.4-.4 2.1-.4s1.4.2 2.1.4c1.8.4 3.4-.9 3.4-2.6 0-2.8-2.5-5-5.5-5z"/></svg></span>
+          Marshall Veterinary Clinic &amp; Pet Mart
+        </div>
+        <p>Expert care, quality pet supplies — all in one place. Serving Abuloma and greater Port Harcourt.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="flinks">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="flinks">
+          <li><a href="tel:07069396282">0706 939 6282</a></li>
+          <li><a href="https://wa.me/2347069396282" target="_blank" rel="noopener">WhatsApp Us</a></li>
+          <li>No: 11 LK Anga Rd, Abuloma, Port Harcourt</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Marshall Veterinary Clinic &amp; Pet Mart. All rights reserved.</span>
+      <span>Abuloma, Port Harcourt, Rivers State</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-btns">
+  <a class="fbtn wa pulse" href="https://wa.me/2347069396282?text=Hello%20Marshall%20Veterinary%20Clinic%2C%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.66-.6-2.92-1.26-4.83-4.2-4.98-4.4-.14-.19-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .55.01.18.01.42-.07.65.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.47-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.29.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.64-.14.26.09 1.68.79 1.97.94.29.14.48.21.55.33.07.13.07.71-.17 1.39z"/></svg>
+  </a>
+  <a class="fbtn call" href="tel:07069396282" aria-label="Call us">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+</div>
+
+<div class="toast" id="toast">Opening WhatsApp...</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const form = document.getElementById('bookingForm');
+  const toast = document.getElementById('toast');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    let text = `Hello Marshall Veterinary Clinic, I'd like to book an appointment.%0A%0A`;
+    text += `*Name:* ${encodeURIComponent(name)}%0A`;
+    text += `*Phone:* ${encodeURIComponent(phone)}%0A`;
+    if(email){ text += `*Email:* ${encodeURIComponent(email)}%0A`; }
+    text += `*Message:* ${encodeURIComponent(message)}`;
+
+    const waUrl = `https://wa.me/2347069396282?text=${text}`;
+
+    toast.classList.add('show');
+    setTimeout(()=> toast.classList.remove('show'), 2500);
+
+    setTimeout(()=>{
+      window.open(waUrl, '_blank');
+    }, 400);
+
+    form.reset();
+  });
+
+  // Mobile nav auto-close on link click
+  document.querySelectorAll('#mnav a').forEach(a=>{
+    a.addEventListener('click', ()=> document.getElementById('mnav').classList.remove('show'));
+  });
+
+  // simple show/hide for mobile menu
+  const style = document.createElement('style');
+  style.textContent = `.mobile-nav.show{ display:block !important; } .mobile-nav{ background:var(--white); border-top:1px solid var(--line);} `;
+  document.head.appendChild(style);
+</script>
+
+</body>
+</html>
